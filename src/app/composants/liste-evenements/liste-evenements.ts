@@ -1,9 +1,15 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { DatePipe } from '@angular/common';
+import { Evenements } from '../../services/evenements';
 
 @Component({
-  imports: [],
   selector: 'app-liste-evenements',
-  styleUrl: './liste-evenements.css',
+  imports: [DatePipe],
   templateUrl: './liste-evenements.html',
+  styleUrl: './liste-evenements.css'
 })
-export class ListeEvenements {}
+export class ListeEvenements {
+
+  serviceEvenements = inject(Evenements);
+
+}

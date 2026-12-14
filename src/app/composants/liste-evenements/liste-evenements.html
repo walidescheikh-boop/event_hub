@@ -1,1 +1,19 @@
-<p>liste-evenements works!</p>
+<h2>Liste des événements</h2>
+
+<ul>
+  @for (e of serviceEvenements.liste(); track e.id) {
+    <li>
+      <h3>{{ e.titre }}</h3>
+
+      <p>Catégorie : {{ e.categorie }}</p>
+      <p>Club : {{ e.club }}</p>
+      <p>Date : {{ e.date | date:'dd/MM/yyyy HH:mm' }}</p>
+      <p>Lieu : {{ e.lieu }}</p>
+      <p>Capacité : {{ e.capacite }}</p>
+      <p>Places réservées : {{ e.placesReservees }}</p>
+      <p>Places restantes :
+        {{ e.capacite - e.placesReservees }}
+      </p>
+    </li>
+  }
+</ul>
