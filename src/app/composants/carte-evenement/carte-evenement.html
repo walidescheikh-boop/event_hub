@@ -1,0 +1,70 @@
+@if (evenement) {
+
+  <article
+  class="carte-evenement"
+  [class.termine]="estTermine()">
+
+    <h3>{{ evenement.titre }}</h3>
+    @if (estTermine()) {
+  <p class="mention-terminee">Terminé</p>
+}
+
+    @switch (evenement.categorie) {
+
+  @case ('atelier') {
+    <span class="badge badge--atelier">
+      {{ evenement.categorie | uppercase }}
+    </span>
+  }
+
+  @case ('conference') {
+    <span class="badge badge--conference">
+      {{ evenement.categorie | uppercase }}
+    </span>
+  }
+
+  @case ('competition') {
+    <span class="badge badge--competition">
+      {{ evenement.categorie | uppercase }}
+    </span>
+  }
+
+  @case ('sortie') {
+    <span class="badge badge--sortie">
+      {{ evenement.categorie | uppercase }}
+    </span>
+  }
+
+}
+
+    <p>Club : {{ evenement.club }}</p>
+
+    <p>
+      Date : {{ evenement.date | date:'dd/MM/yyyy HH:mm' }}
+    </p>
+
+    <p>Lieu : {{ evenement.lieu }}</p>
+
+    <p>Description : {{ evenement.description }}</p>
+
+    <p>Capacité : {{ evenement.capacite }}</p>
+
+    <p>Places réservées : {{ evenement.placesReservees }}</p>
+
+    <p>
+      Places restantes :
+      {{ evenement.capacite - evenement.placesReservees }}
+    </p>
+
+    @if (evenement.gratuit) {
+      <p>Gratuit</p>
+    } @else {
+      <p>Payant</p>
+    }
+    <button (click)="ajouterAuxFavoris()">
+  Ajouter aux favoris
+</button>
+
+  </article>
+
+}
