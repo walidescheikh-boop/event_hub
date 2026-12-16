@@ -1,15 +1,28 @@
 <h2>Liste des événements</h2>
 
 <p>Nombre de favoris : {{ favoris.length }}</p>
+<div class="recherche">
+  <label for="recherche">Rechercher un événement :</label>
+
+  <input
+    id="recherche"
+    type="text"
+    [(ngModel)]="recherche"
+    placeholder="Titre ou club...">
+</div>
 <section class="liste-evenements">
 
-  @for (e of serviceEvenements.liste(); track e.id) {
+  @for (e of serviceEvenements.liste() | filtreEvenements:recherche; track e.id) {
 
     <app-carte-evenement
       [evenement]="e"
       (favoriAjoute)="ajouterFavori($event)">
     </app-carte-evenement>
+    
 
+  }
+  @empty {
+  <p>Aucun événement ne correspond à votre recherche.</p>
   }
 
 </section>

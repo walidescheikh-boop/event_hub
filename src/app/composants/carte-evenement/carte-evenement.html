@@ -52,9 +52,8 @@
     <p>Places réservées : {{ evenement.placesReservees }}</p>
 
     <p>
-      Places restantes :
-      {{ evenement.capacite - evenement.placesReservees }}
-    </p>
+  {{ (evenement.capacite - evenement.placesReservees) | etatPlaces }}
+</p>
 
     @if (evenement.gratuit) {
       <p>Gratuit</p>

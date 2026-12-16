@@ -1,10 +1,10 @@
 import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { DatePipe,UpperCasePipe } from '@angular/common';
 import { Evenement } from '../../modele/evenement';
-
+import { EtatPlaces } from '../../pipes/etat-places-pipe';
 @Component({
   selector: 'app-carte-evenement',
-  imports: [DatePipe, UpperCasePipe],
+  imports: [DatePipe, UpperCasePipe ,EtatPlaces],
   templateUrl: './carte-evenement.html',
   styleUrl: './carte-evenement.css'
 })

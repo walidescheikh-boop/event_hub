@@ -1,10 +1,11 @@
 import { Component, inject } from '@angular/core';
 import { Evenements } from '../../services/evenements';
 import { CarteEvenement } from '../carte-evenement/carte-evenement';
-
+import { FormsModule } from '@angular/forms';
+import { FiltreEvenements } from '../../pipes/filtre-evenements-pipe';
 @Component({
   selector: 'app-liste-evenements',
-  imports: [CarteEvenement],
+  imports: [CarteEvenement, FormsModule, FiltreEvenements],
   templateUrl: './liste-evenements.html',
   styleUrl: './liste-evenements.css'
 })
@@ -16,5 +17,7 @@ export class ListeEvenements {
   if (!this.favoris.some(f => f === id)) {
     this.favoris = [...this.favoris, id];
   }
+  
 }
+recherche = '';
 }
