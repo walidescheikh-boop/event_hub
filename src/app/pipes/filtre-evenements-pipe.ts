@@ -6,18 +6,29 @@ import { Evenement } from '../modele/evenement';
 })
 export class FiltreEvenements implements PipeTransform {
 
-  transform(evenements: Evenement[], recherche: string): Evenement[] {
+  transform(
+  evenements: Evenement[],
+  recherche: string,
+  categorie: string
+): Evenement[] {
 
-    if (!recherche) {
-      return evenements;
-    }
+    
 
     const q = recherche.toLowerCase();
 
-    return evenements.filter(e =>
-      e.titre.toLowerCase().includes(q) ||
-      e.club.toLowerCase().includes(q)
-    );
+    
+
+return evenements.filter(e =>
+  (
+    e.titre.toLowerCase().includes(q) ||
+    e.club.toLowerCase().includes(q)
+  )
+  &&
+  (
+    categorie === 'toutes' ||
+    e.categorie === categorie
+  )
+);
 
   }
 }

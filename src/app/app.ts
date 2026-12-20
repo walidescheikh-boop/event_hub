@@ -1,11 +1,11 @@
 import { Component } from '@angular/core';
-import { ListeEvenements } from './composants/liste-evenements/liste-evenements';
+import { RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-root',
-  imports: [ListeEvenements],
+  imports: [RouterOutlet],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
 export class App {
-}
+} 

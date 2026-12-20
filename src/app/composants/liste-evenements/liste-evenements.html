@@ -9,10 +9,35 @@
     type="text"
     [(ngModel)]="recherche"
     placeholder="Titre ou club...">
+    <div class="categorie">
+  <label for="categorie">Catégorie :</label>
+
+  <select id="categorie" [(ngModel)]="categorie">
+    <option value="toutes">Toutes</option>
+    <option value="atelier">Atelier</option>
+    <option value="conference">Conférence</option>
+    <option value="competition">Compétition</option>
+    <option value="sortie">Sortie</option>
+  </select>
+  <div class="tri">
+  <label for="tri">Trier les événements :</label>
+
+  <select id="tri" [(ngModel)]="tri">
+    <option value="dateAsc">Date croissante</option>
+    <option value="dateDesc">Date décroissante</option>
+    <option value="places">Places restantes</option>
+  </select>
+
+
 </div>
 <section class="liste-evenements">
 
-  @for (e of serviceEvenements.liste() | filtreEvenements:recherche; track e.id) {
+  @for (
+  e of serviceEvenements.liste()
+  | filtreEvenements:recherche:categorie
+  | triEvenements:tri;
+  track e.id
+) {
 
     <app-carte-evenement
       [evenement]="e"

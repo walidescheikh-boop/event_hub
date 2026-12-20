@@ -3,9 +3,10 @@ import { Evenements } from '../../services/evenements';
 import { CarteEvenement } from '../carte-evenement/carte-evenement';
 import { FormsModule } from '@angular/forms';
 import { FiltreEvenements } from '../../pipes/filtre-evenements-pipe';
+import { TriEvenements } from '../../pipes/tri-evenements-pipe';
 @Component({
   selector: 'app-liste-evenements',
-  imports: [CarteEvenement, FormsModule, FiltreEvenements],
+  imports: [CarteEvenement, FormsModule, FiltreEvenements,TriEvenements],
   templateUrl: './liste-evenements.html',
   styleUrl: './liste-evenements.css'
 })
@@ -20,4 +21,6 @@ export class ListeEvenements {
   
 }
 recherche = '';
+categorie = 'toutes';
+tri: 'dateAsc' | 'dateDesc' | 'places' = 'dateAsc';
 }
