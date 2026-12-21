@@ -1,0 +1,64 @@
+@if (evenement) {
+
+  <article class="detail-evenement">
+
+    <h1>{{ evenement.titre }}</h1>
+
+    <p><strong>Identifiant :</strong> {{ evenement.id }}</p>
+
+    <p><strong>Description :</strong> {{ evenement.description }}</p>
+
+    <p><strong>Catégorie :</strong> {{ evenement.categorie }}</p>
+
+    <p><strong>Club :</strong> {{ evenement.club }}</p>
+
+    <p>
+      <strong>Date :</strong>
+      {{ evenement.date | date:'dd/MM/yyyy HH:mm' }}
+    </p>
+
+    <p><strong>Lieu :</strong> {{ evenement.lieu }}</p>
+
+    @if (evenement.gratuit) {
+      <p><strong>Tarif :</strong> Gratuit</p>
+    } @else {
+      <p><strong>Tarif :</strong> Payant</p>
+    }
+
+    <p><strong>Capacité :</strong> {{ evenement.capacite }}</p>
+
+    <p>
+      <strong>Places réservées :</strong>
+      {{ evenement.placesReservees }}
+    </p>
+
+    <p>
+      <strong>Disponibilité :</strong>
+      {{ (evenement.capacite - evenement.placesReservees) | etatPlaces }}
+    </p>
+
+    <h2>Remplissage</h2>
+
+    <p>
+      {{ evenement.placesReservees }} /
+      {{ evenement.capacite }} places réservées
+    </p>
+
+    <div class="barre">
+      <div
+        class="barre-remplissage"
+        [style.width.%]="evenement.placesReservees / evenement.capacite * 100">
+      </div>
+    </div>
+
+  </article>
+
+} @else {
+
+  <h1>Événement introuvable</h1>
+
+  <p>Aucun événement ne correspond à cet identifiant.</p>
+
+}
+
+<a routerLink="/evenements">Retour à la liste des événements</a>

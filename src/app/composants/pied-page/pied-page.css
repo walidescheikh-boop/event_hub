@@ -1,0 +1,10 @@
+.pied-page {
+  background-color: #1b1b2f;
+  color: white;
+  padding: 20px;
+  text-align: center;
+}
+
+.pied-page p {
+  margin: 0;
+}

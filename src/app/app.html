@@ -1,7 +1,21 @@
-<header>
-  <h1>EventHub</h1>
-</header>
+<app-en-tete></app-en-tete>
 
 <main>
   <router-outlet></router-outlet>
 </main>
+
+@defer (on viewport) {
+
+  <app-pied-page></app-pied-page>
+
+} @placeholder {
+
+  <div class="pied-page-placeholder">
+    ...
+  </div>
+
+} @loading {
+
+  <p>Chargement...</p>
+
+}

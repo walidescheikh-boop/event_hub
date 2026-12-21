@@ -11,5 +11,11 @@ export const routes: Routes = [
     path: 'evenements',
     component: ListeEvenements,
     title: 'Événements - EventHub'
+  },
+    {
+    path: 'evenements/:id',
+    loadComponent: () =>
+      import('./pages/detail/detail').then(m => m.Detail),
+    title: 'Détail - EventHub'
   }
 ];
