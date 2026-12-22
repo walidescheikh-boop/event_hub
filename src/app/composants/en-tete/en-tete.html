@@ -8,6 +8,25 @@
       routerLinkActive="actif">
       Événements
     </a>
+    @if (session.connecte()) {
+
+  <span class="utilisateur">
+    Bonjour {{ session.utilisateur()?.nom }}
+  </span>
+
+  <button type="button" (click)="deconnecter()">
+    Déconnexion
+  </button>
+
+} @else {
+
+  <a
+    routerLink="/connexion"
+    routerLinkActive="actif">
+    Connexion
+  </a>
+
+}
   </nav>
 
 </header>

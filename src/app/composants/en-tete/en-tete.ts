@@ -1,6 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
-
+import { Session } from '../../services/session';
 @Component({
   selector: 'app-en-tete',
   imports: [RouterLink, RouterLinkActive],
@@ -8,4 +8,8 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
   styleUrl: './en-tete.css'
 })
 export class EnTete {
+  session = inject(Session);
+  deconnecter() {
+  this.session.deconnecter();
+}
 }

@@ -27,3 +27,26 @@
 .menu a.actif {
   background-color: #dd0031;
 }
+.utilisateur {
+  color: white;
+  padding: 8px;
+}
+
+.menu button {
+  background-color: #dd0031;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.menu button:hover {
+  background-color: #b91c1c;
+}
+.menu {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
