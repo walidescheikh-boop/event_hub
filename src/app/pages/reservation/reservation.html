@@ -1,0 +1,165 @@
+@if (evenement; as e) {
+
+  <h1>Réservation : {{ e.titre }}</h1>
+
+  <p>
+    Places restantes : {{ placesRestantes }}
+  </p>
+
+  @if (confirmation) {
+
+    <p class="succes" role="status">
+      {{ confirmation }}
+    </p>
+
+  } @else if (estTermine()) {
+
+    <p class="erreur">
+      Cet événement est terminé.
+      Il n'est plus possible de réserver.
+    </p>
+
+  } @else if (placesRestantes <= 0) {
+
+    <p class="erreur">
+      Cet événement est complet.
+    </p>
+
+  } @else if (dejaReserve()) {
+
+    <p class="succes">
+      Vous êtes déjà inscrit à cet événement.
+    </p>
+
+  } @else {
+
+    <form
+      [formGroup]="form"
+      (ngSubmit)="reserver()"
+      novalidate>
+
+      <div class="champ">
+
+        <label for="nom">Nom complet</label>
+
+        <input
+          id="nom"
+          type="text"
+          formControlName="nom">
+
+        @if (nom.invalid && nom.touched) {
+          <p class="erreur">
+            @if (nom.errors?.['required']) {
+              Le nom est obligatoire.
+            } @else if (nom.errors?.['nomComplet']) {
+              Indiquez votre prénom et votre nom.
+            }
+          </p>
+        }
+
+      </div>
+
+      <div class="champ">
+
+        <label for="telephone">Téléphone</label>
+
+        <input
+          id="telephone"
+          type="tel"
+          inputmode="numeric"
+          formControlName="telephone">
+
+        @if (telephone.invalid && telephone.touched) {
+          <p class="erreur">
+            @if (telephone.errors?.['required']) {
+              Le téléphone est obligatoire.
+            } @else if (telephone.errors?.['pattern']) {
+              Le téléphone doit contenir exactement 8 chiffres.
+            }
+          </p>
+        }
+
+      </div>
+
+      <div class="champ">
+
+        <label for="nbPlaces">Nombre de places</label>
+
+        <input
+          id="nbPlaces"
+          type="number"
+          min="1"
+          max="4"
+          step="1"
+          formControlName="nbPlaces">
+
+        @if (nbPlaces.invalid && nbPlaces.touched) {
+          <p class="erreur">
+
+            @if (nbPlaces.errors?.['required']) {
+              Le nombre de places est obligatoire.
+            } @else if (
+              nbPlaces.errors?.['min'] ||
+              nbPlaces.errors?.['max'] ||
+              nbPlaces.errors?.['pattern']
+            ) {
+              Choisissez un nombre entier de 1 à 4.
+            } @else if (
+              nbPlaces.errors?.['placesDisponibles']
+            ) {
+              La demande dépasse les places disponibles.
+              Il reste {{ placesRestantes }} places.
+            }
+
+          </p>
+        }
+
+      </div>
+
+      <div class="champ">
+
+        <label>
+          <input
+            type="checkbox"
+            formControlName="reglement">
+
+          J'accepte le règlement du club.
+        </label>
+
+        @if (reglement.invalid && reglement.touched) {
+          <p class="erreur">
+            Vous devez accepter le règlement du club.
+          </p>
+        }
+
+      </div>
+
+      @if (messageErreur) {
+        <p class="erreur" role="alert">
+          {{ messageErreur }}
+        </p>
+      }
+
+      <button type="submit">
+        Confirmer la réservation
+      </button>
+
+    </form>
+
+  }
+
+} @else {
+
+  <h1>Événement introuvable</h1>
+
+  <p>
+    Aucun événement ne correspond à cet identifiant.
+  </p>
+
+}
+
+<p>
+  <a routerLink="/evenements">
+    Retour à la liste des événements
+  </a>
+</p>

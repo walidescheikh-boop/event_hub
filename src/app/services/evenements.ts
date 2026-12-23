@@ -16,5 +16,32 @@ export class Evenements {
   trouver(id: number): Evenement | undefined {
     return this.liste().find(e => e.id === id);
   }
+  modifierPlacesReservees(
+  id: number,
+  variation: number
+): boolean {
+
+  const evenement = this.trouver(id);
+
+  if (!evenement) {
+    return false;
+  }
+
+  const nouveauTotal = evenement.placesReservees + variation;
+
+  if (nouveauTotal < 0 || nouveauTotal > evenement.capacite) {
+    return false;
+  }
+
+  this._liste.update(liste =>
+    liste.map(e =>
+      e.id === id
+        ? { ...e, placesReservees: nouveauTotal }
+        : e
+    )
+  );
+
+  return true;
+}
 
 }
